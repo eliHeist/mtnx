@@ -1,5 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -12,11 +12,15 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter()
 		})
-	]
+	],
+	ssr: {
+		// gsap ships ESM files with a `.js` extension but no `"type": "module"` in its
+		// package.json. When Node loads it as an external dependency during SSR
+		// (Vercel functions / prerender), it throws
+		// "SyntaxError: Cannot use import statement outside a module".
+		// Bundling it into the server build avoids that entirely.
+		noExternal: ['gsap', 'lenis']
+	}
 });

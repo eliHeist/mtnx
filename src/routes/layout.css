@@ -1,1 +1,174 @@
 @import 'tailwindcss';
+
+@theme {
+	--color-wool: #f6f2eb;
+	--color-linen: #ede6d8;
+	--color-sand: #d4c9b4;
+	--color-oak: #a8967e;
+	--color-walnut: #6b5a48;
+	--color-slate: #2b231e;
+	--font-sans: 'Inter', 'Helvetica Neue', sans-serif;
+	--font-display: 'Sora', 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+	--wool: #f6f2eb;
+	--linen: #ede6d8;
+	--sand: #d4c9b4;
+	--oak: #a8967e;
+	--walnut: #6b5a48;
+	--slate: #2b231e;
+	--clay: #7a3a20;
+	--scrim: 22, 17, 13;
+	--hairline: #dcd2bf;
+	--hairline-dark: #f6f2eb24;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-settle: cubic-bezier(0.76, 0, 0.24, 1);
+	--pad-x: clamp(24px, 8vw, 140px);
+	--font-body: 'Inter', 'Helvetica Neue', sans-serif;
+	--font-display-f: 'Sora', 'Inter', 'Helvetica Neue', sans-serif;
+	--z-nav: 100;
+	--z-drawer: 120;
+	--z-overlay: 200;
+	--z-transition: 9000;
+	--z-preloader: 9999;
+}
+
+html {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	font-size: 14px;
+}
+
+body {
+	font-family: var(--font-body);
+	color: var(--slate);
+	background: var(--wool);
+	font-weight: 300;
+	line-height: 1.75;
+	font-variant-numeric: tabular-nums;
+	overflow-x: hidden;
+}
+
+::selection {
+	background: var(--slate);
+	color: var(--wool);
+}
+
+:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+/* Shared typographic primitives */
+.container-x {
+	padding-left: var(--pad-x);
+	padding-right: var(--pad-x);
+	max-width: 1760px;
+	margin: 0 auto;
+}
+
+.eyebrow {
+	font-family: var(--font-body);
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--walnut);
+}
+
+.display {
+	font-family: var(--font-display-f);
+	font-weight: 300;
+	letter-spacing: -0.03em;
+	line-height: 1.02;
+	font-size: clamp(3rem, 8.4vw, 8.75rem);
+}
+
+.lead {
+	font-family: var(--font-display-f);
+	font-weight: 300;
+	letter-spacing: -0.015em;
+	line-height: 1.35;
+	font-size: clamp(1.35rem, 2.2vw, 2rem);
+}
+
+.meta-label {
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--walnut);
+}
+
+.meta-value {
+	font-size: 13px;
+	letter-spacing: 0.02em;
+}
+
+.link-line {
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 0 1px;
+	transition: background-size 0.6s var(--ease-out);
+	text-decoration: none;
+	color: inherit;
+}
+.link-line:hover,
+.link-line:focus-visible {
+	background-size: 100% 1px;
+}
+
+.visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.skip-link {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 10000;
+	padding: 8px 14px;
+	background: var(--slate);
+	color: var(--wool);
+	transform: translateY(-200%);
+}
+.skip-link:focus {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
