@@ -7,6 +7,7 @@
 	import '@fontsource/sora/400.css';
 	import './layout.css';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import Lenis from 'lenis';
 	import favicon from '#lib/assets/favicon.svg';
 	import { gsap, ScrollTrigger, setLenis, getLenis, markReady, prefersReducedMotion } from '#lib/motion.ts';
@@ -64,4 +65,6 @@
 	{@render children()}
 </div>
 
-<Footer />
+{#if page.url.pathname !== '/'}
+	<Footer />
+{/if}

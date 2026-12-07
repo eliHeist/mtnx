@@ -62,15 +62,26 @@
 		if (menuOpen) {
 			searchOpen = false;
 			await tick();
-			if (drawer)
-				gsap.from(drawer.querySelectorAll('[data-stagger]'), {
-					x: -24,
-					autoAlpha: 0,
-					duration: 0.8,
-					ease: 'expo.out',
-					stagger: 0.05,
-					delay: 0.15
-				});
+			if (drawer) {
+				// Animate inner wrappers (no CSS transitions on them) with explicit
+				// end values, then clear inline styles so the links' own opacity
+				// (dimmed / hover / active) takes over again.
+				const els = drawer.querySelectorAll('[data-stagger]');
+				gsap.killTweensOf(els);
+				gsap.fromTo(
+					els,
+					{ x: -24, autoAlpha: 0 },
+					{
+						x: 0,
+						autoAlpha: 1,
+						duration: 0.8,
+						ease: 'expo.out',
+						stagger: 0.05,
+						delay: 0.15,
+						clearProps: 'transform,opacity,visibility'
+					}
+				);
+			}
 		}
 	}
 
@@ -137,14 +148,11 @@
 	<p class="eyebrow" data-stagger>Menu</p>
 	<nav class="drawer-nav" aria-label="Primary">
 		{#each navLinks as l (l.href)}
-			<a
-				data-stagger
-				class="drawer-link"
-				class:active={page.url.pathname.startsWith(l.href)}
-				href={l.href}>{l.label}</a
+			<a class="drawer-link" class:active={page.url.pathname.startsWith(l.href)} href={l.href}
+				><span class="dl-in" data-stagger>{l.label}</span></a
 			>
 		{/each}
-		<button data-stagger class="drawer-link" onclick={() => openSearch()}>Search</button>
+		<button class="drawer-link" onclick={() => openSearch()}><span class="dl-in" data-stagger>Search</span></button>
 	</nav>
 	<div class="drawer-foot" data-stagger>
 		<a class="link-line" href="mailto:{site.email}">{site.email}</a>
@@ -376,6 +384,9 @@
 	}
 	.drawer-link:hover {
 		transform: translateX(8px);
+	}
+	.dl-in {
+		display: inline-block;
 	}
 	.drawer-foot {
 		margin-top: auto;
